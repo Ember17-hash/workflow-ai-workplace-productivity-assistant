@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All AI calls go through the one streaming server route `src/routes/api/ai.ts`, which validates with `src/lib/ai-schema.ts` and builds prompts in `src/lib/ai.server.ts`. Why: prompts and the gateway key stay on the server, and the client can never send its own instructions.
+- Tool pages use `useAiStream` plus the shared `ToolPage` and `OutputPanel` components. Why: every tool gets the same loading, error, edit and copy behaviour.
+- The tool list (titles, paths, icons) lives in `src/lib/tools.ts`. Why: the menu, dashboard and page headers stay in sync.
