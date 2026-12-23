@@ -1,7 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { ArrowRight, Clock, Layers, Sparkles, Zap } from "lucide-react";
 import { AiDisclaimer } from "@/components/ai-disclaimer";
+import { Achievements, DailyMotivation, NameEditor } from "@/components/gamification-panels";
 import { useActivity } from "@/hooks/use-activity";
+import { useGamification } from "@/hooks/use-gamification";
+import { greetingFor } from "@/lib/gamification";
 import { TOOLS, toolById } from "@/lib/tools";
 
 export const Route = createFileRoute("/")({
@@ -34,6 +37,10 @@ function formatMinutes(mins: number) {
 
 function Dashboard() {
   const { items } = useActivity();
+  const { state, ready } = useGamification();
+  const hydrated = useHydrated();
+  const greeting = hydrated ? greetingFor(new Date().getHours()) : null;
+  const name = ready ? state.name : "";
   const counts = TOOLS.map((t) => ({
     tool: t,
     count: items.filter((i) => i.tool === t.id).length,
@@ -64,9 +71,11 @@ function Dashboard() {
           <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary-foreground/15 px-3 py-1 text-xs font-medium">
             <Zap className="size-3.5" /> Workplace Productivity Assistant
           </p>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">Welcome to WorkFlow AI</h1>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">
+            {name && greeting ? `${greeting}, ${name}!` : "Welcome to WorkFlow AI"}
+          </h1>
           <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
-            Save time on the busywork. Draft emails, summarise meetings, plan your week, research a
+            {name ? "Welcome back to WorkFlow AI. " : greeting ? `${greeting}! ` : ""}Save time on the busywork. Draft emails, summarise meetings, plan your week, research a
             topic or just ask a question.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
@@ -83,8 +92,11 @@ function Dashboard() {
               Ask the assistant
             </Link>
           </div>
+          <NameEditor />
         </div>
       </section>
+
+      <DailyMotivation />
 
       <section aria-labelledby="overview-heading" className="space-y-3">
         <h2 id="overview-heading" className="text-lg font-bold">
@@ -104,6 +116,8 @@ function Dashboard() {
           ))}
         </div>
       </section>
+
+      <Achievements />
 
       <section aria-labelledby="tools-heading" className="space-y-3">
         <h2 id="tools-heading" className="text-lg font-bold">

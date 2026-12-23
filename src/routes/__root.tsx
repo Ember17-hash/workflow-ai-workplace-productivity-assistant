@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppShell } from "@/components/app-shell";
 import { ActivityProvider } from "@/hooks/use-activity";
+import { FocusTimerProvider } from "@/hooks/use-focus-timer";
+import { GamificationProvider } from "@/hooks/use-gamification";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -132,12 +134,16 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <ActivityProvider>
-        <AppShell>
-          <Outlet />
-        </AppShell>
-        <Toaster position="top-right" />
-      </ActivityProvider>
+      <GamificationProvider>
+        <FocusTimerProvider>
+          <ActivityProvider>
+            <AppShell>
+              <Outlet />
+            </AppShell>
+            <Toaster position="top-right" />
+          </ActivityProvider>
+        </FocusTimerProvider>
+      </GamificationProvider>
     </QueryClientProvider>
   );
 }

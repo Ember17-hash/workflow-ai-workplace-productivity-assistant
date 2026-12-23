@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { useGamification } from "@/hooks/use-gamification";
 import type { ToolId } from "@/lib/tools";
 
 export type Activity = { id: number; tool: ToolId; title: string; at: number };
@@ -12,7 +13,10 @@ const ActivityContext = createContext<ActivityContextValue | null>(null);
 
 export function ActivityProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Activity[]>([]);
+  const { recordTool } = useGamification();
   const add = useCallback((tool: ToolId, title: string) => {
+    // Counts towards badges, which are kept in this browser between visits.
+    recordTool(tool);
     const clean = title.replace(/\s+/g, " ").trim();
     setItems((prev) =>
       [
@@ -25,7 +29,7 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
         ...prev,
       ].slice(0, 50),
     );
-  }, []);
+  }, [recordTool]);
   const value = useMemo(() => ({ items, add }), [items, add]);
   return <ActivityContext.Provider value={value}>{children}</ActivityContext.Provider>;
 }

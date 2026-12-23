@@ -34,3 +34,5 @@ use the editor.
 - All AI calls go through the one streaming server route `src/routes/api/ai.ts`, which validates with `src/lib/ai-schema.ts` and builds prompts in `src/lib/ai.server.ts`. Why: prompts and the gateway key stay on the server, and the client can never send its own instructions.
 - Tool pages use `useAiStream` plus the shared `ToolPage` and `OutputPanel` components. Why: every tool gets the same loading, error, edit and copy behaviour.
 - The tool list (titles, paths, icons) lives in `src/lib/tools.ts`. Why: the menu, dashboard and page headers stay in sync.
+- Badges, focus-timer preferences, the visitor's name and the celebration switch live in `useGamification` (rules in `src/lib/gamification.ts`) and are saved in the browser's localStorage; tool pages feed it only through `useActivity().add`. Why: the user asked for local storage, and the five tool pages stay untouched.
+- The focus countdown lives in `FocusTimerProvider` in `__root.tsx`, not in the `/focus` page. Why: the timer must keep running while the user works in another tool.

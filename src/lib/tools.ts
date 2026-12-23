@@ -5,6 +5,7 @@ import {
   Mail,
   MessageSquare,
   Search,
+  Timer,
   type LucideIcon,
 } from "lucide-react";
 
@@ -70,6 +71,9 @@ export const TOOLS: Tool[] = [
 ];
 
 export const DASHBOARD = { title: "Dashboard", to: "/" as const, icon: LayoutDashboard };
+
+/** Productivity pages that are not AI tools. */
+export const FOCUS = { title: "Focus Mode", to: "/focus" as const, icon: Timer };
 
 export function toolById(id: ToolId): Tool {
   const tool = TOOLS.find((t) => t.id === id);

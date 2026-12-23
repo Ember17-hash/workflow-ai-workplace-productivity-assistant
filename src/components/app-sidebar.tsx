@@ -14,7 +14,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { LogoMark } from "@/components/logo";
-import { DASHBOARD, TOOLS } from "@/lib/tools";
+import { DASHBOARD, FOCUS, TOOLS } from "@/lib/tools";
 
 export function AppSidebar() {
   const { state, setOpenMobile } = useSidebar();
@@ -50,6 +50,14 @@ export function AppSidebar() {
                   <Link to={DASHBOARD.to} onClick={close}>
                     <DASHBOARD.icon />
                     <span>{DASHBOARD.title}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname === FOCUS.to} tooltip={FOCUS.title}>
+                  <Link to={FOCUS.to} onClick={close}>
+                    <FOCUS.icon />
+                    <span>{FOCUS.title}</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
