@@ -193,4 +193,4 @@ The application supports this with a Responsible AI notice next to generated con
 
 **Sandipa Tikanath**
 
-CAPACITI AI Skills Accelerator
+
